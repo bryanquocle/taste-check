@@ -28,13 +28,46 @@
     if (s.includes("/")) { const [n, d] = s.split("/"); return parseFloat(n) / parseFloat(d); }
     return parseFloat(s);
   }
+  // Nov 30, 2026: amounts written as words ("Two cups of broth", "a cup of sugar", "one and a half cups",
+  // "half a cup", "a dozen eggs"); typed and voice-dictated recipes. Only at the start of the line.
+  // Vague amounts ("a little", "a few", "a handful", "a splash") are left alone and stay unread.
+  const WORDNUM = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, a: 1, an: 1 };
+  const VAGUE = /^(little|bit|few|handful|splash|drizzle|dash|pinch|touch|sprinkle|squeeze|knob|dollop|generous|good|couple of drops)\b/i;
+  const FRACWORD = { half: "1/2", halves: "1/2", third: "1/3", thirds: "1/3", quarter: "1/4", quarters: "1/4" };
+  function numberWords(t) {
+    let m;
+    // "one and a half cups", "two and a quarter cups"
+    if ((m = /^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a|an)\s+and\s+(?:a\s+|one\s+)?(half|quarter|third)\s+(?:of\s+)?(?:a\s+|an\s+)?/i.exec(t)))
+      return `${WORDNUM[m[1].toLowerCase()]} ${FRACWORD[m[2].toLowerCase()]} ` + t.slice(m[0].length);
+    // "three quarters of a cup", "two thirds cup"
+    if ((m = /^(two|three)[\s-]+(thirds|quarters)\s+(?:of\s+)?(?:a\s+|an\s+)?/i.exec(t)))
+      return `${WORDNUM[m[1].toLowerCase()]}/${m[2].toLowerCase() === "thirds" ? 3 : 4} ` + t.slice(m[0].length);
+    // "half a cup", "a half cup", "a quarter cup", "one third cup", "half of an onion"
+    if ((m = /^(?:a\s+|one\s+)?(half|quarter|third)\s+(?:of\s+)?(?:a\s+|an\s+)?/i.exec(t)))
+      return `${FRACWORD[m[1].toLowerCase()]} ` + t.slice(m[0].length);
+    if ((m = /^(?:a\s+|one\s+)?dozen\s+(?:of\s+)?/i.exec(t))) return "12 " + t.slice(m[0].length);
+    if ((m = /^a\s+couple\s+(?:of\s+)?/i.exec(t))) return "2 " + t.slice(m[0].length);
+    if ((m = /^(one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|a|an)\s+/i.exec(t))) {
+      const rest = t.slice(m[0].length);
+      if (/^(a|an)$/i.test(m[1]) && VAGUE.test(rest)) return t;
+      return `${WORDNUM[m[1].toLowerCase()]} ` + rest;
+    }
+    return t;
+  }
+
   function parseLine(line) {
     let t = line;
     for (const k in FRAC) t = t.split(k).join(FRAC[k]);
     t = t.replace(/^[\s\-–•*·•]+/, "").replace(/\s+/g, " ").trim();
     t = t.replace(/^(a |one )?(pinch|dash)(es)? of /i, "1 pinch ");   // "Pinch of salt" -> 1 pinch
+    t = numberWords(t);
     let qty = null, m = QTY.exec(t);
     if (m) { const a = num(m[1]), b = m[2] ? num(m[2]) : null; qty = b ? (a + b) / 2 : a; t = t.slice(m[0].length); }
+    // Nov 30, 2026: a can size written without parentheses ("1 35-ounce can tomatoes", "2 15 oz cans chickpeas")
+    // used to drop the size and read the line as a fresh item; rewrite it to the "(35 ounce)" form.
+    // Hyphenated ("35-ounce"), or a spaced singular/abbreviated unit ("15 oz", "28 ounce"); a spaced plural
+    // ("12 ounces cans") is left alone: in scraped recipes it is usually a garbled "1 (12 ounce)" line.
+    if (qty != null) t = t.replace(new RegExp(`^(${NUM})(?:-(ounces?|oz|lbs?|pounds?|g|grams?|ml)|\\s+(ounce|oz|lb|pound|g|gram|ml))\\.?[\\s-]+(?=(cans?|jars?|packages?|pkgs?|bags?|box(es)?|cartons?|bottles?|containers?|tins?|tubs?)\\b)`, "i"), (m0, n, u1, u2) => `(${n} ${u1 || u2}) `);
     let size = null; const s = SIZE.exec(t);
     if (s) { const v = num(s[1]), u = s[2].toLowerCase(); size = v * (/^(oun|oz|fl)/.test(u) ? OZ : /^(lb|pou)/.test(u) ? LB : 1); t = t.slice(s[0].length); }
     let unit = null;
@@ -910,7 +943,10 @@
     const name0 = name, approx = name.endsWith("*"), freshIfCount = name.endsWith("|fresh-if-count"), canIfCan = name.endsWith("|canned-if-can");
     name = name.replace(/\*$/, "").split("|")[0];
     const q = p.qty, u = p.unit;
-    if (q == null) return [null, "skip", "no amount (\"to taste\")"];
+    // Nov 30, 2026: only call it "to taste" when the line says so; otherwise ask for a number
+    if (q == null) return /to taste|as needed|for (garnish|serving|topping)|optional|if desired/i.test(p.text || "")
+      ? [null, "skip", "no amount (\"to taste\")"]
+      : [null, "skip", "no amount; to count it, start the line with a number, like \"2 cups\" or \"30 g\""];
     if (freshIfCount && (u == null || u === "each") && p.size == null) name = "Tomato, Red (Fresh, Whole)";
     // v.2.10.0: "1/2 tsp red pepper" in older US recipes means crushed red pepper, not bell pepper
     if (name === "Red Sweet Pepper" && name0.endsWith("|spice-if-spoon") && (u === "tsp" || u === "tbsp" || u === "pinch") && p.size == null) name = "Spice, Red Pepper Flakes (Dried)";

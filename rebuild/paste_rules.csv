@@ -1142,18 +1142,19 @@ APPROX_NOTE,11,Erythritol,,"Truvia-type blends are mostly erythritol; their stev
 APPROX_NOTE,12,Stevia Extract (Reb A 97%),,read as pure stevia extract; tabletop stevia blends are mostly erythritol or dextrose,note shown for an approximate (*) match
 APPROX_NOTE,13,Monk Fruit Extract (Mogroside V 50%),,read as pure monk fruit extract (50% mogroside V); blends like Lakanto are mostly erythritol,note shown for an approximate (*) match
 MESSAGE,1,toItem,,skip,"no amount (""to taste"")"
-MESSAGE,2,toItem,,none,no cup or spoon conversion for this one yet; enter it in grams
-MESSAGE,3,toItem,,none,don't know the ${u} size
-MESSAGE,4,toItem,,none,scoop size unknown for this one; enter it in grams
-MESSAGE,5,toItem,,none,piece size in inches can't be weighed; enter it in grams
-MESSAGE,6,toItem,,none,add a weight or cup/spoon amount
-MESSAGE,7,parse,,none,no ingredient name
-MESSAGE,8,parse,,skip,"bones aren't modelled as meat; add the finished broth instead (e.g. Broth, Beef)"
-MESSAGE,9,parse,,skip,barely affects these tastes
+MESSAGE,2,toItem,,skip,"no amount; to count it, start the line with a number, like ""2 cups"" or ""30 g"""
+MESSAGE,3,toItem,,none,no cup or spoon conversion for this one yet; enter it in grams
+MESSAGE,4,toItem,,none,don't know the ${u} size
+MESSAGE,5,toItem,,none,scoop size unknown for this one; enter it in grams
+MESSAGE,6,toItem,,none,piece size in inches can't be weighed; enter it in grams
+MESSAGE,7,toItem,,none,add a weight or cup/spoon amount
+MESSAGE,8,parse,,none,no ingredient name
+MESSAGE,9,parse,,skip,"bones aren't modelled as meat; add the finished broth instead (e.g. Broth, Beef)"
 MESSAGE,10,parse,,skip,barely affects these tastes
-MESSAGE,11,parse,,guess,best guess: ${g}
-MESSAGE,12,parse,,none,"tabletop blend bulked with dextrose or maltodextrin; the label doesn't give the sweetener share, so enter the pure sweetener in grams"
-MESSAGE,13,parse,,skip,barely affects these tastes
-MESSAGE,14,parse,,guess,best guess: ${g}
-MESSAGE,15,parse,,none,not in the database
+MESSAGE,11,parse,,skip,barely affects these tastes
+MESSAGE,12,parse,,guess,best guess: ${g}
+MESSAGE,13,parse,,none,"tabletop blend bulked with dextrose or maltodextrin; the label doesn't give the sweetener share, so enter the pure sweetener in grams"
+MESSAGE,14,parse,,skip,barely affects these tastes
+MESSAGE,15,parse,,guess,best guess: ${g}
 MESSAGE,16,parse,,none,not in the database
+MESSAGE,17,parse,,none,not in the database
