@@ -3,11 +3,11 @@
  "sets": {
   "all foods: umami (score)": {
    "n": 83,
-   "spearman": 0.703286042297613
+   "spearman": 0.7227155398770778
   },
   "all foods: umami (raw)": {
    "n": 83,
-   "spearman": 0.703286042297613
+   "spearman": 0.7227155398770778
   },
   "all foods: saltiness (score)": {
    "n": 81,

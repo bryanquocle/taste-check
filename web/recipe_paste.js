@@ -666,7 +666,7 @@
     ["jalape|chili pepper|chile pepper|serrano|hot pepper(?! sauce)|fresno", "Chili Pepper"],
     ["mushroom", "Mushroom, Button"], ["zucchini", "Zucchini"], ["eggplant|aubergine", "Eggplant"], ["spinach", "Spinach"],
     ["diamond crystal", "Kosher Salt (Diamond Crystal)"], ["morton.*kosher|kosher.*morton", "Kosher Salt (Morton)"], ["kosher salt", "Kosher Salt"], ["sea salt", "Sea Salt"], ["\\bmsg\\b|monosodium glutamate|accent seasoning", "Monosodium Glutamate"],
-    ["\\bsalt\\b(?! pork)", "Salt"],
+    ["(?<!\\bno[- ])(?<!\\blow[- ])\\bsalt\\b(?! pork|[- ](free|added))", "Salt"],   // Nov 30, 2026 (audit): not "no-salt-added broth" / "salt-free stock"
     ["splenda", "Sucralose Blend (Splenda Granulated)"], ["^equal\\b|equal (sweetener|packets?)|nutrasweet|sweet'?n'? ?low|in the raw|sugar substitute|sweetener packet", "BLEND"],
     ["truvia", "Erythritol*"],
     ["stevia extract|pure stevia|rebaudioside|reb a\\b", "Stevia Extract (Reb A 97%)"], ["\\bstevia\\b", "Stevia Extract (Reb A 97%)*"],
@@ -689,7 +689,7 @@
     ["\\balmonds\\b", "Almonds"], ["pearl(ed)? barley|\\bbarley\\b(?! malt)", "Barley"],
     ["rice vinegar|rice wine vinegar", "Vinegar, Rice"], ["red wine vinegar|wine vinegar", "Vinegar, Red Wine"], ["balsamic", "Vinegar, Balsamic"], ["cider vinegar", "Vinegar, Apple Cider"],
     ["vinegar", "Vinegar, Distilled White"], ["\\bwine\\b|sherry|marsala|vermouth", "Wine, Generic"],
-    ["(low|reduced)[- ]sodium.*(broth|stock)|(broth|stock).*(low|reduced)[- ]sodium", "Broth, Chicken (Low Sodium)*"],
+    ["(low|reduced)[- ]sodium.*(broth|stock)|(broth|stock).*(low|reduced)[- ]sodium|(unsalted|no[- ]salt([- ]added)?|salt[- ]free|sodium[- ]free).*(broth|stock)|(broth|stock).*(unsalted|no[- ]salt|salt[- ]free|sodium[- ]free)", "Broth, Chicken (Low Sodium)*"],
     ["beef (broth|stock|bouillon|consomm)", "Broth, Beef"], ["vegetable (broth|stock|bouillon)", "Broth, Vegetable"],
     ["chicken (broth|stock|bouillon)|\\bbroth\\b|\\bstock\\b", "Broth, Chicken"],
     ["capers?\\b", "Capers"], ["unsalted butter|sweet butter", "Oil or fat"], ["\\bbutter\\b(?!milk)|margarine", "Butter, Salted"],
@@ -890,6 +890,9 @@
   Object.assign(EACH_G, {"Ancho Chile": 17.0, "Banana": 152.0, "Candy, Gumdrops": 4.2, "Cantaloupe": 552.0, "Chili Pepper, Green (Canned, Diced)": 73.0, "Clementine": 74.0, "Cornichon": 35.0, "Crackers, Saltine": 10.0, "Croissant": 57.0, "Dinner Roll": 43.0, "Fig": 50.0, "Grated Coconut": 397.0, "Jicama": 659.0, "Kiwi": 69.0, "Kumquat": 19.0, "Mango": 336.0, "Mix, Coleslaw": 908.0, "Orange": 184.0, "Papaya": 781.0, "Pear": 178.0, "Pimiento (Jarred)": 66.0, "Pineapple (Canned or Fresh)": 905.0, "Pita Bread": 60.0, "Red Chile": 45.0, "Red Sweet Pepper": 74.0, "Tangerine": 88.0, "Whole Wheat Pita Bread": 64.0});   // v.2.10.0 USDA SR portions (1 medium / large / whole)
   /*AUTO_EACH:END*/
   const UNIT_G = { clove: 3, stalk: 40, sprig: 1, slice: 20, pinch: 0.4, bunch: 40, head: 50, stick: 113 };
+  // Nov 30, 2026 (external audit): canned beans are stored as drained solids, so a written-out can size
+  // ("1 (15 oz) can chickpeas") gets the same drained share as a bare "1 can" (it used to count the liquid too).
+  const DRAIN = 0.62, DRAINED = new Set(["Beans, Black (Canned)", "Beans, Kidney (Canned)", "Beans, Pinto (Canned)", "Chickpeas (Canned)"]);
   const CAN_G = { "Tomato (Canned)": 28 * OZ, "Paste, Tomato": 6 * OZ, "Sauce, Tomato": 8 * OZ, "Sauce, Tomato (Canned)": 8 * OZ,
     "Capers": 3.5 * OZ, "Broth, Vegetable": 14.5 * OZ, "Butter, Salted": 113, "Sausage, Italian (Pork)": LB, "Bacon": LB,
     "Broth, Beef": 14.5 * OZ, "Broth, Chicken": 14.5 * OZ, "Olives, Black": 6 * OZ, "Fish, Anchovy (Canned)": 2 * OZ, "Coconut Milk": 13.5 * OZ, "Cola": 370, "Fish, Salmon (Canned)": 14.75 * OZ, "Pickles, Dill": 16 * OZ, "Corn (Canned)": 14.75 * OZ,
@@ -898,7 +901,7 @@
     "Soup, Cream of Chicken (Condensed, Reduced Sodium)": 305, "Soup, Cream of Celery (Condensed)": 305, "Soup, Cream of Potato (Condensed)": 305,
     "Soup, Tomato (Condensed)": 305, "Soup, Tomato (Condensed, Reduced Sodium)": 305, "Soup, Cheese (Condensed)": 305, "Soup, Chicken Noodle (Condensed)": 305,  // Cola: 12 fl oz can (USDA SR 174852)
    
-    "Beans, Black (Canned)": 15 * OZ * 0.62, "Beans, Kidney (Canned)": 15 * OZ * 0.62, "Beans, Pinto (Canned)": 15 * OZ * 0.62, "Chickpeas (Canned)": 15 * OZ * 0.62 };  // 15 oz can, ~62% drained solids (approximate, an assumption)
+    "Beans, Black (Canned)": 15 * OZ * DRAIN, "Beans, Kidney (Canned)": 15 * OZ * DRAIN, "Beans, Pinto (Canned)": 15 * OZ * DRAIN, "Chickpeas (Canned)": 15 * OZ * DRAIN };  // 15 oz can, ~62% drained solids (approximate, an assumption)
   const VOL = { cup: ["cup", 1], tbsp: ["tbsp", 1], tsp: ["tsp", 1], "fl oz": ["fl oz", 1], ml: ["mL", 1], l: ["L", 1], pt: ["cup", 2], qt: ["cup", 4] };
   const HEADER = /:\s*$|^(for the|ingredients|directions|instructions|method|steps?)\b/i;
   const DESCRIPT = /\b(fresh(ly)?|chopped|minced|diced|sliced|grated|shredded|large|medium|small|finely|roughly|ground|crushed|peeled|packed|to taste|optional|divided|plus more|about|cut into.*|or more)\b/g;
@@ -914,7 +917,7 @@
     if (canIfCan && (u === "can" || u === "jar" || u === "pkg" || p.size != null)) name = "Fish, Salmon (Canned)";
     if (name === "Tomato, Red (Fresh, Whole)" && (p.size != null || u === "can" || u === "jar")) name = "Tomato (Canned)";
     let g = null;
-    if (p.size != null) g = q * p.size;
+    if (p.size != null) g = q * p.size * (DRAINED.has(name) && !/\bundrained\b|with (its |the )?liquid/i.test(p.text || "") ? DRAIN : 1);
     else if (u === "oz") g = q * OZ; else if (u === "lb") g = q * LB; else if (u === "g") g = q; else if (u === "kg") g = q * 1000;
     else if (u in VOL) {
       if (dens && !(dens(name) > 0)) return [null, "none", "no cup or spoon conversion for this one yet; enter it in grams"];
@@ -930,6 +933,7 @@
   }
 
   const APPROX_NOTE = {
+    "Broth, Chicken (Low Sodium)": "read as low-sodium chicken broth (30 mg sodium per 100 g), the closest match for low-sodium, unsalted or no-salt-added broth or stock",
     "Vinegar, Red Wine": "read as red wine vinegar, the closest wine vinegar in the database (similar acidity)",
     "Wine, Cooking": "read as salted cooking wine; plain sherry or marsala has no added salt",
     "Bread, White": "read as white bread; other breads differ a little in salt",
@@ -989,6 +993,12 @@
       const base = name.replace(/\*$/, "").split("|")[0];
       if (!have.has(base)) { out.push({ line, status: "none", item: null, note: "not in the database" }); continue; }
       const [item, st, nt] = toItem(p, name, dens);
+      // Nov 30, 2026 (external audit): the line asks for an unsalted product but the match is a salted row
+      // (over 100 mg sodium per 100 g). Don't call that an exact match.
+      if (item && st === "ok" && !status && /\bunsalted\b|\bno[- ]salt|\bsalt[- ]free\b|\bsodium[- ]free\b|without salt/i.test(p.text)
+          && db && ((db[base] || {}).na || 0) > 100 && !/unsalted|no salt|low sodium|reduced sodium/i.test(base)) {
+        out.push({ line, status: "approx", item, note: "no unsalted version in the database; read as the regular one, so saltiness will read high" }); continue;
+      }
       out.push({ line, status: item && status ? status : st, item, note: item && status ? note : nt });
     }
     return out;

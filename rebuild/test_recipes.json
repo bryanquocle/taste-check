@@ -3,9 +3,9 @@
  "model_version": "2.8.3",
  "source_page": "https://tools.mendocinofoodconsulting.com/taste-check/",
  "block_sha256": {
-  "HFP_DB": "a5b54f1332065ddba6aa096e2698465ad3c53b593dc88f9d3ded00c6b1c7d7c6",
+  "HFP_DB": "7e691e1ab273237c85401c77799da3befb03d9041574e5517f6b0d47ce36573a",
   "HFP_MODEL": "58a090ddd028655ef41d0d09fbdb30b807074f15a9fe980672672c59200058e6",
-  "HFP_PASTE": "fb0422f224c77e7e01b6b355ee30fc5e6d887f3b1421b53b2342e8f757745413",
+  "HFP_PASTE": "7cb846efc01f7f9f23bc42360bfac914d0b2b391e364e8e80017eab892356998",
   "helpers": "9f63101394fef850ad5e064aa6ed6dfacd488765df0c8eaa846f93fbe0d66ca5"
  },
  "derived_constants": {

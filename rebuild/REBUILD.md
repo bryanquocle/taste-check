@@ -34,7 +34,7 @@ The six raw scales come from different studies and are **not commensurable**: a 
 | File | What it is |
 |---|---|
 | `REBUILD.md` | This specification. |
-| `hfp_ingredients_v2.17.0.csv` | The live ingredient database, exported from the page's HFP_DB block (section 13). SHA-256 (LF line endings, UTF-8): `b814206043df70dc24cf2fdf1146b0cd465b50f1423b818fb1251c47977c7a6d` |
+| `hfp_ingredients_v2.17.0.csv` | The live ingredient database, exported from the page's HFP_DB block (section 13). SHA-256 (LF line endings, UTF-8): `a4a48d2249faf813bc875fb8de545d30c7785893198ecf6b39140130e19d5680` |
 | `hfp_ingredient_provenance.csv` | Where ingredient values came from, where that was recorded: data-quality tier and basis per field, pH source and organic-acid source (section 13.4). |
 | `test_recipes.json` | 53 recipes (38 project golden recipes + 15 added for this package) and 3 paste-parser cases, with expected outputs computed by executing the live page's JavaScript, plus tolerances (section 15). |
 | `paste_rules.csv` | Every rule table and message of the recipe paste parser, exported programmatically from the live page (section 5.5). |
@@ -769,7 +769,7 @@ How the open-access check was done: DOIs were resolved on Crossref; open-access 
 | 2.16.1 | Nov 26 | Data fix: wheat flour density 0.762 → 0.528 g/mL (USDA 125 g per cup) |
 | 2.16.0 | Nov 25 | Acid lowers sweetness up to 95 mM citric-eq (McBride & Johnson 1987; ketchup 10.0 → 7.5); onion soup mix glutamate (Rhodes 1991); apple butter malic acid and pH; cooked pasta and flour pH; limits note on salty solids |
 
-Data: v.2.6.9 (Nov 24, 2026) corrected the database flags found with the SVT validation (sugars and acids for several foods, salted/unsalted chips and peanut butter rows); v.2.8.2 added the theobromine column and three chocolate rows.
+Data: v.2.6.9 (Nov 24, 2026) corrected the database flags found with the SVT validation (sugars and acids for several foods, salted/unsalted chips and peanut butter rows); v.2.8.2 added the theobromine column and three chocolate rows. v.2.6.10 (Nov 28, 2026) filled 34 blank free-glutamate and nucleotide cells in 15 ingredients (duck, frankfurter, bologna, bacon, tilapia, dry-cured ham, salmon, cod, sardine, nonfat dry milk, white and whole-wheat bread, ketchup, chicken soup) from published measurements or protein-scaled sibling rows; sources and tiers are in `hfp_ingredient_provenance.csv`. The model code is unchanged.
 
 
 **Meat buffering (v.2.14.0):** the generic protein groups gave only about half of measured meat buffering (beef 23 vs 51 mmol/(pH kg)), so acidic condiments pushed meat dishes too sour (steak tartare pH 5.0 in the Tagkopoulos benchmark). Fixed with the MUSCLE_* buffer (section 12.2).

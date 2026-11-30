@@ -744,7 +744,7 @@ MAP,702,morton.*kosher|kosher.*morton,i,Kosher Salt (Morton),map
 MAP,703,kosher salt,i,Kosher Salt,map
 MAP,704,sea salt,i,Sea Salt,map
 MAP,705,\bmsg\b|monosodium glutamate|accent seasoning,i,Monosodium Glutamate,map
-MAP,706,\bsalt\b(?! pork),i,Salt,map
+MAP,706,(?<!\bno[- ])(?<!\blow[- ])\bsalt\b(?! pork|[- ](free|added)),i,Salt,map
 MAP,707,splenda,i,Sucralose Blend (Splenda Granulated),map
 MAP,708,^equal\b|equal (sweetener|packets?)|nutrasweet|sweet'?n'? ?low|in the raw|sugar substitute|sweetener packet,i,BLEND,refuse-blend
 MAP,709,truvia,i,Erythritol*,map-approx
@@ -788,7 +788,7 @@ MAP,746,balsamic,i,"Vinegar, Balsamic",map
 MAP,747,cider vinegar,i,"Vinegar, Apple Cider",map
 MAP,748,vinegar,i,"Vinegar, Distilled White",map
 MAP,749,\bwine\b|sherry|marsala|vermouth,i,"Wine, Generic",map
-MAP,750,(low|reduced)[- ]sodium.*(broth|stock)|(broth|stock).*(low|reduced)[- ]sodium,i,"Broth, Chicken (Low Sodium)*",map-approx
+MAP,750,(low|reduced)[- ]sodium.*(broth|stock)|(broth|stock).*(low|reduced)[- ]sodium|(unsalted|no[- ]salt([- ]added)?|salt[- ]free|sodium[- ]free).*(broth|stock)|(broth|stock).*(unsalted|no[- ]salt|salt[- ]free|sodium[- ]free),i,"Broth, Chicken (Low Sodium)*",map-approx
 MAP,751,beef (broth|stock|bouillon|consomm),i,"Broth, Beef",map
 MAP,752,vegetable (broth|stock|bouillon),i,"Broth, Vegetable",map
 MAP,753,chicken (broth|stock|bouillon)|\bbroth\b|\bstock\b,i,"Broth, Chicken",map
@@ -1128,18 +1128,19 @@ VOL,5,ml,,mL x 1,volume unit passed to the model (unit x multiplier)
 VOL,6,l,,L x 1,volume unit passed to the model (unit x multiplier)
 VOL,7,pt,,cup x 2,volume unit passed to the model (unit x multiplier)
 VOL,8,qt,,cup x 4,volume unit passed to the model (unit x multiplier)
-APPROX_NOTE,1,"Vinegar, Red Wine",,"read as red wine vinegar, the closest wine vinegar in the database (similar acidity)",note shown for an approximate (*) match
-APPROX_NOTE,2,"Wine, Cooking",,read as salted cooking wine; plain sherry or marsala has no added salt,note shown for an approximate (*) match
-APPROX_NOTE,3,"Bread, White",,read as white bread; other breads differ a little in salt,note shown for an approximate (*) match
-APPROX_NOTE,4,"Pasta, Egg Noodle",,read as dry egg noodles,note shown for an approximate (*) match
-APPROX_NOTE,5,"Soup, Cheese (Condensed)",,read as plain condensed cheese soup (USDA); cheddar and nacho versions differ a little,note shown for an approximate (*) match
-APPROX_NOTE,6,"Yogurt, Plain (Whole Milk)",,read as plain yogurt; a flavored yogurt's added sugar isn't counted,note shown for an approximate (*) match
-APPROX_NOTE,7,Tapioca Syrup 42 DE,,"read as a 42 DE glucose syrup, close to light corn syrup",note shown for an approximate (*) match
-APPROX_NOTE,8,Dried spices & herbs,,"read as a spice blend with no salt; if your blend contains salt, add the salt on its own line",note shown for an approximate (*) match
-APPROX_NOTE,9,"Cheese, Cheddar (Aged One Year)",,"read as cheddar, the closest common cheese in the database",note shown for an approximate (*) match
-APPROX_NOTE,10,Erythritol,,"Truvia-type blends are mostly erythritol; their stevia share isn't counted, so sweetness may read a little low",note shown for an approximate (*) match
-APPROX_NOTE,11,Stevia Extract (Reb A 97%),,read as pure stevia extract; tabletop stevia blends are mostly erythritol or dextrose,note shown for an approximate (*) match
-APPROX_NOTE,12,Monk Fruit Extract (Mogroside V 50%),,read as pure monk fruit extract (50% mogroside V); blends like Lakanto are mostly erythritol,note shown for an approximate (*) match
+APPROX_NOTE,1,"Broth, Chicken (Low Sodium)",,"read as low-sodium chicken broth (30 mg sodium per 100 g), the closest match for low-sodium, unsalted or no-salt-added broth or stock",note shown for an approximate (*) match
+APPROX_NOTE,2,"Vinegar, Red Wine",,"read as red wine vinegar, the closest wine vinegar in the database (similar acidity)",note shown for an approximate (*) match
+APPROX_NOTE,3,"Wine, Cooking",,read as salted cooking wine; plain sherry or marsala has no added salt,note shown for an approximate (*) match
+APPROX_NOTE,4,"Bread, White",,read as white bread; other breads differ a little in salt,note shown for an approximate (*) match
+APPROX_NOTE,5,"Pasta, Egg Noodle",,read as dry egg noodles,note shown for an approximate (*) match
+APPROX_NOTE,6,"Soup, Cheese (Condensed)",,read as plain condensed cheese soup (USDA); cheddar and nacho versions differ a little,note shown for an approximate (*) match
+APPROX_NOTE,7,"Yogurt, Plain (Whole Milk)",,read as plain yogurt; a flavored yogurt's added sugar isn't counted,note shown for an approximate (*) match
+APPROX_NOTE,8,Tapioca Syrup 42 DE,,"read as a 42 DE glucose syrup, close to light corn syrup",note shown for an approximate (*) match
+APPROX_NOTE,9,Dried spices & herbs,,"read as a spice blend with no salt; if your blend contains salt, add the salt on its own line",note shown for an approximate (*) match
+APPROX_NOTE,10,"Cheese, Cheddar (Aged One Year)",,"read as cheddar, the closest common cheese in the database",note shown for an approximate (*) match
+APPROX_NOTE,11,Erythritol,,"Truvia-type blends are mostly erythritol; their stevia share isn't counted, so sweetness may read a little low",note shown for an approximate (*) match
+APPROX_NOTE,12,Stevia Extract (Reb A 97%),,read as pure stevia extract; tabletop stevia blends are mostly erythritol or dextrose,note shown for an approximate (*) match
+APPROX_NOTE,13,Monk Fruit Extract (Mogroside V 50%),,read as pure monk fruit extract (50% mogroside V); blends like Lakanto are mostly erythritol,note shown for an approximate (*) match
 MESSAGE,1,toItem,,skip,"no amount (""to taste"")"
 MESSAGE,2,toItem,,none,no cup or spoon conversion for this one yet; enter it in grams
 MESSAGE,3,toItem,,none,don't know the ${u} size
